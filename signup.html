@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,150 +11,156 @@
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <style>
-body{
-background: linear-gradient(135deg,#0f172a,#1e293b);
-min-height:100vh;
-display:flex;
-justify-content:center;
-align-items:center;
-overflow:hidden;
+body {
+    background: linear-gradient(135deg,#0f172a,#1e293b);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    overflow-x:hidden;
 }
 
-.card-box{
-background:rgba(255,255,255,.08);
-backdrop-filter:blur(12px);
-border-radius:20px;
-padding:40px;
-color:white;
-width:100%;
-max-width:450px;
-animation:fadeUp 1s ease;
-box-shadow:0 0 20px rgba(0,0,0,.3);
+.card-box {
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(12px);
+    border-radius:20px;
+    padding:40px;
+    color:white;
+    width:100%;
+    max-width:450px;
+    animation:fadeUp 1s ease;
+    box-shadow:0 0 20px rgba(0,0,0,.3);
 }
 
-@keyframes fadeUp{
-from{
-opacity:0;
-transform:translateY(40px);
-}
-to{
-opacity:1;
-transform:translateY(0);
-}
+@keyframes fadeUp {
+    from { opacity:0; transform:translateY(40px); }
+    to { opacity:1; transform:translateY(0); }
 }
 
-.form-control{
-border-radius:15px;
-padding:12px;
+.form-control {
+    border-radius:15px;
+    padding:12px;
 }
 
-.btn-custom{
-border-radius:30px;
-font-weight:bold;
-padding:12px;
+.btn-custom {
+    border-radius:30px;
+    font-weight:bold;
+    padding:12px;
 }
 
-.logo{
-font-size:1.5rem;
-font-weight:bold;
-color:#0dcaf0;
+.logo {
+    font-size:1.5rem;
+    font-weight:bold;
+    color:#0dcaf0;
 }
 
-.toggle{
-cursor:pointer;
+.toggle {
+    cursor:pointer;
 }
 
-.spinner-border{
-display:none;
+.spinner-border {
+    display:none;
+}
+
+@media(max-width:480px) {
+    .card-box {
+        padding:25px 20px;
+    }
 }
 </style>
 </head>
+
 <body>
 
 <div class="card-box">
 
-<div class="text-center mb-4">
-<div class="logo">
-<i class="bi bi-code-slash"></i>
-VISIONARYTECH TITAN
-</div>
+    <div class="text-center mb-4">
+        <div class="logo">
+            <i class="bi bi-code-slash"></i>
+            VISIONARYTECH TITAN
+        </div>
 
-<h3 class="mt-3">Create Account</h3>
-<p class="text-secondary">Python Learning Hub</p>
-</div>
+        <h3 class="mt-3">Create Account</h3>
+        <p class="text-secondary">Python Learning Hub</p>
+    </div>
 
-<form id="signupForm">
+    <form id="signupForm">
 
-<div class="mb-3">
-<input type="text"
-class="form-control"
-id="fullname"
-placeholder="Full Name"
-required>
-</div>
+        <div class="mb-3">
+            <input type="text"
+                   class="form-control"
+                   id="fullname"
+                   placeholder="Full Name"
+                   autocomplete="name"
+                   required>
+        </div>
 
-<div class="mb-3">
-<input type="email"
-class="form-control"
-id="email"
-placeholder="Email Address"
-required>
-</div>
+        <div class="mb-3">
+            <input type="email"
+                   class="form-control"
+                   id="email"
+                   placeholder="Email Address"
+                   autocomplete="email"
+                   required>
+        </div>
 
-<div class="mb-3 position-relative">
+        <div class="mb-3 position-relative">
+            <input type="password"
+                   class="form-control"
+                   id="password"
+                   placeholder="Password (at least 6 characters)"
+                   minlength="6"
+                   autocomplete="new-password"
+                   required>
 
-<input type="password"
-class="form-control"
-id="password"
-placeholder="Password"
-required>
+            <span class="position-absolute top-50 end-0 translate-middle-y me-3 toggle"
+                  id="togglePassword">
+                <i class="bi bi-eye" id="eyeIcon"></i>
+            </span>
+        </div>
 
-<span class="position-absolute top-50 end-0 translate-middle-y me-3 toggle"
-onclick="togglePassword()">
-<i class="bi bi-eye" id="eyeIcon"></i>
-</span>
+        <button type="submit" class="btn btn-info w-100 btn-custom" id="signupBtn">
+            <span class="spinner-border spinner-border-sm me-2" id="loader"></span>
+            <span id="btnText">Create Account</span>
+        </button>
 
-</div>
+    </form>
 
-<button class="btn btn-info w-100 btn-custom">
-<span class="spinner-border spinner-border-sm" id="loader"></span>
-Create Account
-</button>
-
-</form>
-
-<div class="text-center mt-4">
-Already have an account?
-<a href="login.html" class="text-info">
-Login
-</a>
-</div>
+    <div class="text-center mt-4">
+        Already have an account?
+        <a href="login.html" class="text-info">Login</a>
+    </div>
 
 </div>
 
 <script type="module">
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+
 import {
-getAuth,
-createUserWithEmailAndPassword
+    getAuth,
+    createUserWithEmailAndPassword,
+    updateProfile
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
 
 import {
-getFirestore,
-doc,
-setDoc
+    getFirestore,
+    doc,
+    setDoc,
+    serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
+
 const firebaseConfig = {
-apiKey: "AIzaSyAhso-48HzA8H_-PLhtDqm0Ua1plFbQ3TQ",
-authDomain: "vttonlinelesson.firebaseapp.com",
-databaseURL: "https://vttonlinelesson-default-rtdb.firebaseio.com",
-projectId: "vttonlinelesson",
-storageBucket: "vttonlinelesson.firebasestorage.app",
-messagingSenderId: "152996856308",
-appId: "1:152996856308:web:f0988069482ce7e893f9a1",
-measurementId: "G-CC59VEFF32"
+    apiKey: "AIzaSyAhso-48HzA8H_-PLhtDqm0Ua1plFbQ3TQ",
+    authDomain: "vttonlinelesson.firebaseapp.com",
+    databaseURL: "https://vttonlinelesson-default-rtdb.firebaseio.com",
+    projectId: "vttonlinelesson",
+    storageBucket: "vttonlinelesson.firebasestorage.app",
+    messagingSenderId: "152996856308",
+    appId: "1:152996856308:web:f0988069482ce7e893f9a1",
+    measurementId: "G-CC59VEFF32"
 };
 
 const app = initializeApp(firebaseConfig);
@@ -161,73 +168,120 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 const form = document.getElementById("signupForm");
+const loader = document.getElementById("loader");
+const signupBtn = document.getElementById("signupBtn");
+const btnText = document.getElementById("btnText");
 
-form.addEventListener("submit", async(e)=>{
-
-e.preventDefault();
-
-loader.style.display="inline-block";
-
-const fullname=document.getElementById("fullname").value;
-const email=document.getElementById("email").value;
-const password=document.getElementById("password").value;
-
-try{
-
-const userCredential=
-await createUserWithEmailAndPassword(
-auth,
-email,
-password
-);
-
-await setDoc(doc(db,"users",userCredential.user.uid),{
-
-fullname:fullname,
-email:email,
-role:"learner",
-createdAt:new Date()
-
-});
-
-loader.style.display="none";
-
-Swal.fire({
-icon:"success",
-title:"Success",
-text:"Account created successfully"
-}).then(()=>{
-window.location="login.html";
-});
-
-}catch(error){
-
-loader.style.display="none";
-
-Swal.fire({
-icon:"error",
-title:"Error",
-text:error.message
-});
-
+function setLoading(loading) {
+    loader.style.display = loading ? "inline-block" : "none";
+    signupBtn.disabled = loading;
+    btnText.textContent = loading ? "Creating Account..." : "Create Account";
 }
 
+form.addEventListener("submit", async (e) => {
+
+    e.preventDefault();
+
+    const fullname = document.getElementById("fullname").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    if (!fullname) {
+        Swal.fire("Required", "Please enter your full name.", "warning");
+        return;
+    }
+
+    if (password.length < 6) {
+        Swal.fire("Weak Password", "Password must contain at least 6 characters.", "warning");
+        return;
+    }
+
+    setLoading(true);
+
+    let createdUser = null;
+
+    try {
+
+        const userCredential = await createUserWithEmailAndPassword(
+            auth,
+            email,
+            password
+        );
+
+        createdUser = userCredential.user;
+
+        await updateProfile(createdUser, {
+            displayName: fullname
+        });
+
+        await setDoc(doc(db, "users", createdUser.uid), {
+            fullname: fullname,
+            email: email,
+            role: "student",
+            status: "active",
+            createdAt: serverTimestamp()
+        });
+
+        await auth.signOut();
+
+        form.reset();
+
+        await Swal.fire({
+            icon: "success",
+            title: "Registration Successful!",
+            text: "Your account has been created. Please log in.",
+            confirmButtonColor: "#0dcaf0"
+        });
+
+        window.location.href = "login.html";
+
+    } catch (error) {
+
+        console.error("Registration error:", error);
+
+        let message = "Something went wrong. Please try again.";
+
+        if (error.code === "auth/email-already-in-use") {
+            message = "This email address already has an account.";
+        } else if (error.code === "auth/invalid-email") {
+            message = "Please enter a valid email address.";
+        } else if (error.code === "auth/weak-password") {
+            message = "Your password is too weak. Use at least 6 characters.";
+        } else if (error.code === "auth/network-request-failed") {
+            message = "Network error. Check your internet connection.";
+        } else if (error.code === "permission-denied" ||
+                   error.code === "firestore/permission-denied") {
+            message = "Firestore denied access. Check your Firestore security rules.";
+        } else {
+            message = error.message;
+        }
+
+        await Swal.fire({
+            icon: "error",
+            title: "Registration Failed",
+            text: message
+        });
+
+    } finally {
+        setLoading(false);
+    }
+
 });
 
-window.togglePassword=function(){
+document.getElementById("togglePassword").addEventListener("click", () => {
 
-const password=document.getElementById("password");
-const eye=document.getElementById("eyeIcon");
+    const password = document.getElementById("password");
+    const eye = document.getElementById("eyeIcon");
 
-if(password.type==="password"){
-password.type="text";
-eye.className="bi bi-eye-slash";
-}else{
-password.type="password";
-eye.className="bi bi-eye";
-}
+    if (password.type === "password") {
+        password.type = "text";
+        eye.className = "bi bi-eye-slash";
+    } else {
+        password.type = "password";
+        eye.className = "bi bi-eye";
+    }
 
-}
+});
 
 </script>
 
