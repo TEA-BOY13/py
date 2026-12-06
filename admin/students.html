@@ -1,9 +1,9 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Learners Management | VISIONARYTECH TITAN</title>
 
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -11,557 +11,998 @@
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <style>
-
-body{
-background:#0f172a;
-color:white;
-font-family:Segoe UI,sans-serif;
-overflow-x:hidden;
+:root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --cyan: #0dcaf0;
+    --muted: #94a3b8;
 }
 
-.header{
-background:linear-gradient(135deg,#0dcaf0,#2563eb);
-padding:25px;
-border-radius:20px;
-margin-bottom:30px;
-animation:fadeDown .6s;
+* {
+    box-sizing: border-box;
 }
 
-.header h2{
-margin:0;
-font-weight:bold;
+body {
+    background: var(--bg);
+    color: white;
+    font-family: "Segoe UI", sans-serif;
+    overflow-x: hidden;
 }
 
-.stats-card{
-background:rgba(255,255,255,.05);
-padding:20px;
-border-radius:20px;
-text-align:center;
-transition:.4s;
-height:100%;
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    background: #111827;
+    padding: 25px 15px;
+    z-index: 1000;
+    transition: .3s;
 }
 
-.stats-card:hover{
-transform:translateY(-8px);
-box-shadow:0 0 20px rgba(13,202,240,.4);
+.brand {
+    color: var(--cyan);
+    font-weight: bold;
+    font-size: 19px;
+    text-align: center;
+    margin-bottom: 35px;
 }
 
-.stats-number{
-font-size:35px;
-font-weight:bold;
-color:#0dcaf0;
+.sidebar a {
+    display: block;
+    color: #cbd5e1;
+    padding: 13px 15px;
+    border-radius: 10px;
+    text-decoration: none;
+    margin-bottom: 8px;
+    transition: .3s;
 }
 
-.table-card{
-background:rgba(255,255,255,.05);
-padding:25px;
-border-radius:20px;
-margin-top:25px;
-animation:fadeUp .8s;
+.sidebar a:hover,
+.sidebar a.active {
+    background: #164e63;
+    color: white;
 }
 
-.table{
-color:white;
+.sidebar a i {
+    margin-right: 10px;
 }
 
-.table thead{
-background:#0dcaf0;
-color:black;
+.main {
+    margin-left: 250px;
+    padding: 30px;
+    transition: .3s;
 }
 
-.table tbody tr:hover{
-background:rgba(255,255,255,.06);
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 30px;
 }
 
-.form-control{
-background:#1e293b;
-border:none;
-color:white;
+.menu-btn {
+    display: none;
+    background: var(--cyan);
+    border: none;
+    padding: 8px 13px;
+    border-radius: 8px;
 }
 
-.form-control:focus{
-background:#1e293b;
-color:white;
-box-shadow:0 0 10px #0dcaf0;
+.header {
+    background: linear-gradient(135deg,#0dcaf0,#2563eb);
+    padding: 25px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+    animation: fadeDown .6s;
 }
 
-.badge-active{
-background:#198754;
+.header h2 {
+    font-weight: bold;
 }
 
-.badge-disabled{
-background:#dc3545;
+.stats-card {
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.06);
+    padding: 23px;
+    border-radius: 17px;
+    text-align: center;
+    height: 100%;
+    transition: .3s;
 }
 
-.btn-action{
-margin:2px;
-border-radius:30px;
+.stats-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 18px rgba(13,202,240,.2);
 }
 
-@keyframes fadeDown{
-
-from{
-opacity:0;
-transform:translateY(-30px);
+.stats-icon {
+    font-size: 27px;
+    color: var(--cyan);
 }
 
-to{
-opacity:1;
-transform:translateY(0);
+.stats-number {
+    font-size: 34px;
+    font-weight: bold;
+    margin: 7px 0;
 }
 
+.table-card {
+    background: rgba(255,255,255,.05);
+    padding: 22px;
+    border-radius: 18px;
+    margin-top: 25px;
+    animation: fadeUp .7s;
 }
 
-@keyframes fadeUp{
-
-from{
-opacity:0;
-transform:translateY(40px);
+.form-control,
+.form-select {
+    background: #1e293b;
+    border: 1px solid #334155;
+    color: white;
+    border-radius: 10px;
+    padding: 11px;
 }
 
-to{
-opacity:1;
-transform:translateY(0);
+.form-control:focus,
+.form-select:focus {
+    background: #1e293b;
+    color: white;
+    border-color: var(--cyan);
+    box-shadow: 0 0 8px rgba(13,202,240,.3);
 }
 
+.form-control::placeholder {
+    color: #94a3b8;
 }
 
+.form-select option {
+    background: #1e293b;
+    color: white;
+}
+
+.table {
+    color: white;
+    margin-bottom: 0;
+}
+
+.table th {
+    background: #164e63;
+    color: white;
+    white-space: nowrap;
+}
+
+.table td {
+    background: transparent;
+    color: #e2e8f0;
+    vertical-align: middle;
+}
+
+.table tbody tr:hover td {
+    background: rgba(255,255,255,.05);
+}
+
+.btn-action {
+    border-radius: 20px;
+    margin: 2px;
+}
+
+.badge {
+    padding: 8px 11px;
+    border-radius: 20px;
+}
+
+.empty-state {
+    padding: 40px 10px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.loading-screen {
+    text-align: center;
+    padding: 60px 10px;
+    color: var(--muted);
+}
+
+.profile-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #164e63;
+    color: var(--cyan);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+.text-muted-custom {
+    color: var(--muted);
+}
+
+@keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:768px) {
+    .sidebar {
+        left: -260px;
+    }
+
+    .sidebar.show {
+        left: 0;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 18px;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .topbar h4 {
+        font-size: 17px;
+    }
+
+    .header {
+        padding: 20px;
+    }
+
+    .header h2 {
+        font-size: 21px;
+    }
+
+    .table-card {
+        padding: 14px;
+    }
+}
 </style>
-
 </head>
+
 <body>
 
-<div class="container py-4">
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
 
-<div class="header">
+    <div class="brand">
+        <i class="bi bi-code-slash"></i>
+        VISIONARYTECH TITAN
+    </div>
 
-<h2>
-<i class="bi bi-people-fill"></i>
- Learners Management
-</h2>
+    <a href="dashboard.html">
+        <i class="bi bi-speedometer2"></i> Dashboard
+    </a>
 
-<p class="mb-0">
-Manage registered learners of VISIONARYTECH TITAN.
-</p>
+    <a href="students.html" class="active">
+        <i class="bi bi-people-fill"></i> Learners
+    </a>
 
+    <a href="exercises.html">
+        <i class="bi bi-journal-code"></i> Exercises
+    </a>
+
+    <a href="../dashboard.html">
+        <i class="bi bi-house"></i> Student Portal
+    </a>
+
+    <a href="#" id="logoutBtn">
+        <i class="bi bi-box-arrow-right"></i> Logout
+    </a>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+    <div class="topbar">
+
+        <div class="d-flex align-items-center gap-3">
+            <button class="menu-btn" id="menuBtn">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <div>
+                <h4 class="mb-0">Admin Management</h4>
+                <small class="text-muted-custom">Learner administration</small>
+            </div>
+        </div>
+
+        <div class="text-end">
+            <small class="text-muted-custom">Administrator</small>
+            <div id="adminEmail">Checking...</div>
+        </div>
+
+    </div>
+
+    <!-- HEADER -->
+    <div class="header">
+        <h2>
+            <i class="bi bi-people-fill"></i>
+            Learners Management
+        </h2>
+
+        <p class="mb-0">
+            Manage registered learners of VISIONARYTECH TITAN.
+            Monitor accounts and learner activity.
+        </p>
+    </div>
+
+    <!-- STATISTICS -->
+    <div class="row g-3">
+
+        <div class="col-md-4">
+            <div class="stats-card">
+                <i class="bi bi-people stats-icon"></i>
+                <div class="stats-number" id="totalLearners">0</div>
+                <div>Total Learners</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stats-card">
+                <i class="bi bi-person-check stats-icon text-success"></i>
+                <div class="stats-number text-success" id="activeLearners">0</div>
+                <div>Active Learners</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stats-card">
+                <i class="bi bi-person-x stats-icon text-danger"></i>
+                <div class="stats-number text-danger" id="disabledLearners">0</div>
+                <div>Disabled Learners</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- LEARNER TABLE -->
+    <div class="table-card">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+            <div>
+                <h5 class="mb-1">Registered Learners</h5>
+                <small class="text-muted-custom">
+                    View and manage learner accounts.
+                </small>
+            </div>
+
+            <button class="btn btn-info" id="refreshBtn">
+                <i class="bi bi-arrow-clockwise"></i>
+                Refresh
+            </button>
+
+        </div>
+
+        <!-- SEARCH AND FILTER -->
+        <div class="row g-3 mb-4">
+
+            <div class="col-md-7">
+                <input
+                    type="search"
+                    id="searchInput"
+                    class="form-control"
+                    placeholder="Search by name, email or phone...">
+            </div>
+
+            <div class="col-md-5">
+                <select id="statusFilter" class="form-select">
+                    <option value="all">All Learners</option>
+                    <option value="active">Active Learners</option>
+                    <option value="disabled">Disabled Learners</option>
+                </select>
+            </div>
+
+        </div>
+
+        <!-- TABLE -->
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Learner</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Status</th>
+                        <th>Registered</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="learnersTable">
+
+                    <tr>
+                        <td colspan="7">
+                            <div class="loading-screen">
+                                <div class="spinner-border text-info"></div>
+                                <p class="mt-3">Loading learners...</p>
+                            </div>
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mt-3">
+            <small class="text-muted-custom" id="resultCount">
+                0 learners
+            </small>
+        </div>
+
+    </div>
+
+    <footer class="text-center text-muted-custom mt-5">
+        &copy; <span id="year"></span> VISIONARYTECH TITAN.
+        All rights reserved.
+    </footer>
+
+</main>
+
+
+<!-- LEARNER DETAILS MODAL -->
+<div class="modal fade" id="learnerModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content bg-dark text-white border-secondary">
+
+            <div class="modal-header border-secondary">
+                <h5 class="modal-title">
+                    <i class="bi bi-person-circle text-info"></i>
+                    Learner Details
+                </h5>
+                <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body" id="learnerDetails"></div>
+
+            <div class="modal-footer border-secondary">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">
+                    Close
+                </button>
+            </div>
+
+        </div>
+    </div>
 </div>
 
-<div class="row g-4">
-
-<div class="col-md-4">
-
-<div class="stats-card">
-
-<div class="stats-number" id="totalLearners">0</div>
-
-<h5>Total Learners</h5>
-
-</div>
-
-</div>
-
-<div class="col-md-4">
-
-<div class="stats-card">
-
-<div class="stats-number text-success" id="activeLearners">0</div>
-
-<h5>Active</h5>
-
-</div>
-
-</div>
-
-<div class="col-md-4">
-
-<div class="stats-card">
-
-<div class="stats-number text-danger" id="disabledLearners">0</div>
-
-<h5>Disabled</h5>
-
-</div>
-
-</div>
-
-</div>
-
-<div class="table-card">
-
-<div class="row mb-3">
-
-<div class="col-md-6">
-
-<input
-type="text"
-id="searchInput"
-class="form-control"
-placeholder="Search learner by name or email...">
-
-</div>
-
-<div class="col-md-6 text-end">
-
-<button class="btn btn-info">
-
-<i class="bi bi-arrow-clockwise"></i>
-
-Refresh
-
-</button>
-
-</div>
-
-</div>
-
-<div class="table-responsive">
-
-<table class="table table-hover align-middle">
-
-<thead>
-
-<tr>
-
-<th>#</th>
-
-<th>Full Name</th>
-
-<th>Email</th>
-
-<th>Phone</th>
-
-<th>Role</th>
-
-<th>Status</th>
-
-<th>Registered</th>
-
-<th width="220">Actions</th>
-
-</tr>
-
-</thead>
-
-<tbody id="learnersTable">
-
-<tr>
-
-<td colspan="8" class="text-center py-5">
-
-<div class="spinner-border text-info"></div>
-
-<p class="mt-3">
-
-Loading learners...
-
-</p>
-
-</td>
-
-</tr>
-
-</tbody>
-
-</table>
-
-</div>
-
-</div>
-
-</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
 <script type="module">
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
 
 import {
-getAuth,
-onAuthStateChanged,
-signOut
+    getAuth,
+    onAuthStateChanged,
+    signOut
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
 
 import {
-getFirestore,
-collection,
-getDocs,
-doc,
-getDoc,
-updateDoc,
-deleteDoc
+    getFirestore,
+    collection,
+    getDocs,
+    doc,
+    getDoc,
+    updateDoc,
+    deleteDoc
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
-import Swal from "https://cdn.jsdelivr.net/npm/sweetalert2@11/+esm";
 
 const firebaseConfig = {
-
-apiKey:"AIzaSyAhso-48HzA8H_-PLhtDqm0Ua1plFbQ3TQ",
-authDomain:"vttonlinelesson.firebaseapp.com",
-projectId:"vttonlinelesson",
-storageBucket:"vttonlinelesson.firebasestorage.app",
-messagingSenderId:"152996856308",
-appId:"1:152996856308:web:f0988069482ce7e893f9a1"
-
+    apiKey: "AIzaSyAhso-48HzA8H_-PLhtDqm0Ua1plFbQ3TQ",
+    authDomain: "vttonlinelesson.firebaseapp.com",
+    projectId: "vttonlinelesson",
+    storageBucket: "vttonlinelesson.firebasestorage.app",
+    messagingSenderId: "152996856308",
+    appId: "1:152996856308:web:f0988069482ce7e893f9a1"
 };
 
-const app=initializeApp(firebaseConfig);
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
-const auth=getAuth(app);
+let learners = [];
+let adminVerified = false;
 
-const db=getFirestore(app);
+const table = document.getElementById("learnersTable");
+const searchInput = document.getElementById("searchInput");
+const statusFilter = document.getElementById("statusFilter");
 
-let learners=[];
 
-/* ---------------- ADMIN PROTECTION ---------------- */
+/* ADMIN AUTHENTICATION */
 
-onAuthStateChanged(auth,async(user)=>{
+onAuthStateChanged(auth, async (user) => {
 
-if(!user){
+    if (!user) {
+        location.replace("../login.html");
+        return;
+    }
 
-location="login.html";
-return;
+    try {
 
-}
+        const adminSnap = await getDoc(
+            doc(db, "users", user.uid)
+        );
 
-const adminSnap=await getDoc(doc(db,"users",user.uid));
+        if (!adminSnap.exists() || adminSnap.data().role !== "admin") {
 
-if(!adminSnap.exists()){
+            await Swal.fire({
+                icon: "error",
+                title: "Access Denied",
+                text: "Only administrators can access this page."
+            });
 
-location="../login.html";
-return;
+            location.replace("../dashboard.html");
+            return;
+        }
 
-}
+        adminVerified = true;
 
-if(adminSnap.data().role!=="admin"){
+        document.getElementById("adminEmail").textContent =
+            user.email || "Administrator";
 
-Swal.fire({
-icon:"error",
-title:"Access Denied"
-});
+        await loadLearners();
 
-location="../dashboard.html";
-return;
+    } catch (error) {
 
-}
+        console.error("Admin verification error:", error);
 
-loadLearners();
+        await Swal.fire({
+            icon: "error",
+            title: "Access Error",
+            text: "Unable to verify administrator access. " + error.message
+        });
 
-});
-
-/* ---------------- LOAD ---------------- */
-
-async function loadLearners(){
-
-learners=[];
-
-let total=0;
-let active=0;
-let disabled=0;
-
-const snap=await getDocs(collection(db,"users"));
-
-snap.forEach(d=>{
-
-const data=d.data();
-
-if(data.role==="learner"){
-
-total++;
-
-if(data.status==="disabled"){
-
-disabled++;
-
-}else{
-
-active++;
-
-}
-
-learners.push({
-
-id:d.id,
-
-...data
+        location.replace("../login.html");
+    }
 
 });
 
+
+/* LOAD LEARNERS */
+
+async function loadLearners() {
+
+    if (!adminVerified) return;
+
+    table.innerHTML = `
+        <tr>
+            <td colspan="7" class="text-center py-5">
+                <div class="spinner-border text-info"></div>
+                <p class="mt-3">Loading learners...</p>
+            </td>
+        </tr>
+    `;
+
+    try {
+
+        learners = [];
+
+        const snapshot = await getDocs(collection(db, "users"));
+
+        snapshot.forEach((document) => {
+
+            const data = document.data();
+
+            // New signup page uses role = student.
+            // The learner condition supports older accounts.
+            if (data.role === "student" || data.role === "learner") {
+
+                learners.push({
+                    id: document.id,
+                    ...data
+                });
+
+            }
+
+        });
+
+        updateStatistics();
+        renderTable();
+
+    } catch (error) {
+
+        console.error("Load error:", error);
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="7" class="text-center text-danger py-5">
+                    <i class="bi bi-exclamation-circle fs-3"></i>
+                    <p class="mt-2">Unable to load learners.</p>
+                    <small>${escapeHTML(error.message)}</small>
+                </td>
+            </tr>
+        `;
+
+        Swal.fire("Error", error.message, "error");
+    }
+
 }
+
+
+/* STATISTICS */
+
+function updateStatistics() {
+
+    const total = learners.length;
+
+    const disabled = learners.filter(
+        user => user.status === "disabled"
+    ).length;
+
+    const active = total - disabled;
+
+    document.getElementById("totalLearners").textContent = total;
+    document.getElementById("activeLearners").textContent = active;
+    document.getElementById("disabledLearners").textContent = disabled;
+
+}
+
+
+/* SAFE HTML OUTPUT */
+
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+
+}
+
+
+/* RENDER TABLE */
+
+function renderTable() {
+
+    const search = searchInput.value.toLowerCase().trim();
+    const filter = statusFilter.value;
+
+    const filtered = learners.filter(user => {
+
+        const name = (user.fullname || "").toLowerCase();
+        const email = (user.email || "").toLowerCase();
+        const phone = (user.phone || "").toLowerCase();
+
+        const matchesSearch =
+            name.includes(search) ||
+            email.includes(search) ||
+            phone.includes(search);
+
+        const status = user.status === "disabled"
+            ? "disabled"
+            : "active";
+
+        const matchesStatus =
+            filter === "all" || filter === status;
+
+        return matchesSearch && matchesStatus;
+
+    });
+
+    document.getElementById("resultCount").textContent =
+        `${filtered.length} learner(s) found`;
+
+    if (filtered.length === 0) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="7">
+                    <div class="empty-state">
+                        <i class="bi bi-person-x fs-1"></i>
+                        <p class="mt-2">No learners found.</p>
+                    </div>
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+    table.innerHTML = filtered.map((user, index) => {
+
+        const name = escapeHTML(user.fullname || "Unnamed Learner");
+        const email = escapeHTML(user.email || "-");
+        const phone = escapeHTML(user.phone || "-");
+
+        const status = user.status === "disabled"
+            ? "disabled"
+            : "active";
+
+        const badge = status === "disabled"
+            ? '<span class="badge bg-danger">Disabled</span>'
+            : '<span class="badge bg-success">Active</span>';
+
+        const date = user.createdAt?.toDate
+            ? user.createdAt.toDate().toLocaleDateString()
+            : "-";
+
+        const initial = escapeHTML(
+            (user.fullname || "L").charAt(0).toUpperCase()
+        );
+
+        return `
+            <tr>
+                <td>${index + 1}</td>
+
+                <td>
+                    <div class="d-flex align-items-center">
+                        <div class="profile-icon">${initial}</div>
+                        <span>${name}</span>
+                    </div>
+                </td>
+
+                <td>${email}</td>
+                <td>${phone}</td>
+                <td>${badge}</td>
+                <td>${escapeHTML(date)}</td>
+
+                <td class="text-nowrap">
+
+                    <button class="btn btn-info btn-sm btn-action"
+                        data-action="view"
+                        data-id="${escapeHTML(user.id)}"
+                        title="View learner">
+                        <i class="bi bi-eye"></i>
+                    </button>
+
+                    <button class="btn btn-warning btn-sm btn-action"
+                        data-action="toggle"
+                        data-id="${escapeHTML(user.id)}"
+                        title="${status === "disabled" ? "Enable" : "Disable"} learner">
+                        <i class="bi ${status === "disabled" ? "bi-check-circle" : "bi-slash-circle"}"></i>
+                    </button>
+
+                    <button class="btn btn-danger btn-sm btn-action"
+                        data-action="delete"
+                        data-id="${escapeHTML(user.id)}"
+                        title="Delete profile">
+                        <i class="bi bi-trash"></i>
+                    </button>
+
+                </td>
+            </tr>
+        `;
+
+    }).join("");
+
+}
+
+
+/* TABLE ACTIONS */
+
+table.addEventListener("click", async (event) => {
+
+    const button = event.target.closest("button[data-action]");
+
+    if (!button) return;
+
+    const id = button.dataset.id;
+    const action = button.dataset.action;
+
+    const learner = learners.find(user => user.id === id);
+
+    if (!learner) return;
+
+    if (action === "view") {
+        viewLearner(learner);
+    }
+
+    if (action === "toggle") {
+        await toggleStatus(learner);
+    }
+
+    if (action === "delete") {
+        await deleteLearner(learner);
+    }
 
 });
 
-document.getElementById("totalLearners").innerHTML=total;
-document.getElementById("activeLearners").innerHTML=active;
-document.getElementById("disabledLearners").innerHTML=disabled;
 
-renderTable(learners);
+/* VIEW LEARNER */
 
-}
+function viewLearner(user) {
 
-/* ---------------- TABLE ---------------- */
+    const date = user.createdAt?.toDate
+        ? user.createdAt.toDate().toLocaleString()
+        : "Not available";
 
-function renderTable(list){
+    const details = `
+        <div class="text-center mb-4">
+            <div class="profile-icon mx-auto mb-2" style="width:70px;height:70px;font-size:28px;">
+                ${escapeHTML((user.fullname || "L").charAt(0).toUpperCase())}
+            </div>
+            <h5>${escapeHTML(user.fullname || "Unnamed Learner")}</h5>
+            <span class="badge bg-info">Student</span>
+        </div>
 
-let html="";
+        <p><strong>Email:</strong> ${escapeHTML(user.email || "-")}</p>
+        <p><strong>Phone:</strong> ${escapeHTML(user.phone || "-")}</p>
+        <p><strong>Role:</strong> ${escapeHTML(user.role || "-")}</p>
+        <p><strong>Status:</strong> ${escapeHTML(user.status || "active")}</p>
+        <p><strong>Registered:</strong> ${escapeHTML(date)}</p>
+        <p><strong>User ID:</strong><br><small>${escapeHTML(user.id)}</small></p>
+    `;
 
-list.forEach((u,index)=>{
+    document.getElementById("learnerDetails").innerHTML = details;
 
-const date=u.createdAt?.toDate?
-u.createdAt.toDate().toLocaleDateString():
-"-";
+    const modal = bootstrap.Modal.getOrCreateInstance(
+        document.getElementById("learnerModal")
+    );
 
-const status=u.status==="disabled"
-?'<span class="badge bg-danger">Disabled</span>'
-:'<span class="badge bg-success">Active</span>';
-
-html+=`
-
-<tr>
-
-<td>${index+1}</td>
-
-<td>${u.fullname||""}</td>
-
-<td>${u.email||""}</td>
-
-<td>${u.phone||"-"}</td>
-
-<td>${u.role}</td>
-
-<td>${status}</td>
-
-<td>${date}</td>
-
-<td>
-
-<button
-class="btn btn-warning btn-sm btn-action"
-onclick="toggleStatus('${u.id}','${u.status||"active"}')">
-
-<i class="bi bi-slash-circle"></i>
-
-${u.status==="disabled"?"Enable":"Disable"}
-
-</button>
-
-<button
-class="btn btn-danger btn-sm btn-action"
-onclick="deleteLearner('${u.id}')">
-
-<i class="bi bi-trash"></i>
-
-Delete
-
-</button>
-
-</td>
-
-</tr>
-
-`;
-
-});
-
-if(html===""){
-
-html=`
-<tr>
-<td colspan="8" class="text-center">
-No learners found.
-</td>
-</tr>
-`;
+    modal.show();
 
 }
 
-document.getElementById("learnersTable").innerHTML=html;
+
+/* DISABLE / ENABLE */
+
+async function toggleStatus(user) {
+
+    const current = user.status === "disabled"
+        ? "disabled"
+        : "active";
+
+    const next = current === "disabled"
+        ? "active"
+        : "disabled";
+
+    const result = await Swal.fire({
+
+        title: next === "disabled"
+            ? "Disable this learner?"
+            : "Reactivate this learner?",
+
+        text: next === "disabled"
+            ? "The learner will no longer be allowed to access protected learning data."
+            : "The learner will regain access to protected learning data.",
+
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Continue"
+
+    });
+
+    if (!result.isConfirmed) return;
+
+    try {
+
+        await updateDoc(doc(db, "users", user.id), {
+            status: next
+        });
+
+        await Swal.fire({
+            icon: "success",
+            title: "Updated",
+            text: `Learner account is now ${next}.`
+        });
+
+        await loadLearners();
+
+    } catch (error) {
+
+        console.error(error);
+        Swal.fire("Update Failed", error.message, "error");
+
+    }
 
 }
 
-/* ---------------- SEARCH ---------------- */
 
-document.getElementById("searchInput").addEventListener("keyup",e=>{
+/* DELETE LEARNER PROFILE */
 
-const key=e.target.value.toLowerCase();
+async function deleteLearner(user) {
 
-const filtered=learners.filter(x=>
+    const result = await Swal.fire({
 
-(x.fullname||"").toLowerCase().includes(key) ||
+        title: "Delete learner profile?",
+        html: `
+            You are deleting <strong>${escapeHTML(user.fullname || user.email || "this learner")}</strong>.
+            <br><br>
+            This removes only the Firestore profile.
+            It does not delete their Firebase Authentication account
+            or their exercise submissions.
+        `,
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Delete Profile",
+        confirmButtonColor: "#dc3545"
 
-(x.email||"").toLowerCase().includes(key)
+    });
 
+    if (!result.isConfirmed) return;
+
+    try {
+
+        await deleteDoc(doc(db, "users", user.id));
+
+        await Swal.fire(
+            "Deleted",
+            "Learner profile deleted successfully.",
+            "success"
+        );
+
+        await loadLearners();
+
+    } catch (error) {
+
+        console.error(error);
+        Swal.fire("Delete Failed", error.message, "error");
+
+    }
+
+}
+
+
+/* SEARCH AND FILTER */
+
+searchInput.addEventListener("input", renderTable);
+statusFilter.addEventListener("change", renderTable);
+
+
+/* REFRESH */
+
+document.getElementById("refreshBtn").addEventListener(
+    "click",
+    loadLearners
 );
 
-renderTable(filtered);
+
+/* SIDEBAR */
+
+document.getElementById("menuBtn").addEventListener("click", () => {
+    document.getElementById("sidebar").classList.toggle("show");
+});
+
+
+/* LOGOUT */
+
+document.getElementById("logoutBtn").addEventListener("click", async (event) => {
+
+    event.preventDefault();
+
+    const result = await Swal.fire({
+        title: "Logout?",
+        text: "Are you sure you want to logout?",
+        icon: "question",
+        showCancelButton: true,
+        confirmButtonText: "Logout"
+    });
+
+    if (!result.isConfirmed) return;
+
+    try {
+        await signOut(auth);
+        location.replace("../login.html");
+    } catch (error) {
+        Swal.fire("Error", error.message, "error");
+    }
 
 });
 
-/* ---------------- DISABLE ---------------- */
 
-window.toggleStatus=async(id,status)=>{
-
-const newStatus=status==="disabled"
-?"active"
-:"disabled";
-
-await updateDoc(doc(db,"users",id),{
-
-status:newStatus
-
-});
-
-Swal.fire({
-
-icon:"success",
-
-title:"Updated"
-
-});
-
-loadLearners();
-
-};
-
-/* ---------------- DELETE ---------------- */
-
-window.deleteLearner=async(id)=>{
-
-const ok=await Swal.fire({
-
-title:"Delete learner?",
-
-text:"Firestore record will be deleted.",
-
-icon:"warning",
-
-showCancelButton:true
-
-});
-
-if(!ok.isConfirmed) return;
-
-await deleteDoc(doc(db,"users",id));
-
-Swal.fire({
-
-icon:"success",
-
-title:"Deleted"
-
-});
-
-loadLearners();
-
-};
-
-/* ---------------- LOGOUT ---------------- */
-
-window.logout=async()=>{
-
-await signOut(auth);
-
-location="login.html";
-
-};
+document.getElementById("year").textContent =
+    new Date().getFullYear();
 
 </script>
 
